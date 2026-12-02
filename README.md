@@ -34,6 +34,11 @@ The default destination is `/boot/system/non-packaged/bin/sshpass`, with its
 manual page under `/boot/system/non-packaged/documentation/man/man1`. `PREFIX`,
 `BINDIR`, `MANDIR`, and `DESTDIR` can be overridden when packaging.
 
+To build an installable Haiku package, run `make hpkg` on Haiku. It creates
+`sshpass-<version>-<revision>-<arch>.hpkg` in the project directory with the
+executable, manual page, and MIT licence. Set `PACKAGE_REVISION` to build a new
+package revision.
+
 ## Usage
 
 ### 🟢 SSH

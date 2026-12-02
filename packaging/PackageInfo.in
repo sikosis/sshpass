@@ -1,0 +1,11 @@
+name sshpass
+version @VERSION@
+architecture @ARCH@
+summary "Supply passwords to SSH non-interactively"
+description "A Haiku implementation of sshpass for SSH and other terminal-based commands."
+vendor "sshpass for Haiku contributors"
+packager "sshpass for Haiku contributors"
+copyrights { "2026 sshpass for Haiku contributors" }
+licenses { MIT }
+provides { cmd:sshpass = @VERSION@ }
+requires { haiku }
