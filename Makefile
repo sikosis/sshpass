@@ -31,8 +31,11 @@ hpkg:
 	arch=$$(getarch); \
 	version="$(PACKAGE_VERSION)-$(PACKAGE_REVISION)"; \
 	output="$(CURDIR)/sshpass-$$version-$$arch.hpkg"; \
+	if [ -f "$$output" ]; then \
+		echo "Using existing package: $$output"; exit 0; \
+	fi; \
 	if [ -e "$$output" ]; then \
-		echo "$$output already exists. Use a new PACKAGE_REVISION." >&2; exit 1; \
+		echo "Package path is occupied: $$output" >&2; exit 1; \
 	fi; \
 	stage=$$(mktemp -d "$${TMPDIR:-/tmp}/sshpass-hpkg.XXXXXX"); \
 	trap 'rm -r "$$stage"' EXIT; \

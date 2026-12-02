@@ -36,8 +36,9 @@ manual page under `/boot/system/non-packaged/documentation/man/man1`. `PREFIX`,
 
 To build an installable Haiku package, run `make hpkg` on Haiku. It creates
 `sshpass-<version>-<revision>-<arch>.hpkg` in the project directory with the
-executable, manual page, and MIT licence. Set `PACKAGE_REVISION` to build a new
-package revision.
+executable, manual page, and MIT licence. If that package already exists,
+`make hpkg` reports its path and skips the build and publish hook. Set
+`PACKAGE_REVISION` to build a new package revision.
 
 ## Usage
 
