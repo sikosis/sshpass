@@ -5,7 +5,7 @@ PREFIX ?= /boot/system/non-packaged
 BINDIR ?= $(PREFIX)/bin
 MANDIR ?= $(PREFIX)/documentation/man/man1
 PACKAGE_VERSION := $(shell sed -n 's/^\#define VERSION "\([^"]*\)"/\1/p' sshpass.c)
-PACKAGE_REVISION ?= 1
+PACKAGE_REVISION ?= 2
 
 .PHONY: all clean install test hpkg
 
