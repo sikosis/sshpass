@@ -44,9 +44,9 @@ hpkg:
 	sed -e "s/@VERSION@/$$version/g" -e "s/@ARCH@/$$arch/g" packaging/PackageInfo.in > "$$stage/root/.PackageInfo"; \
 	package create -C "$$stage/root" "$$stage/sshpass.hpkg"; \
 	mv "$$stage/sshpass.hpkg" "$$output"; \
-	echo "Created $$output"
-	if [ -f "/boot/home/config/non-packaged/bin/umami" ]; then
-		/boot/home/config/non-packaged/bin/umami publish $$output
+	echo "Created $$output"; \
+	if [ -f "/boot/home/config/non-packaged/bin/umami" ]; then \
+		/boot/home/config/non-packaged/bin/umami publish "$$output"; \
 	fi
 
 clean:
